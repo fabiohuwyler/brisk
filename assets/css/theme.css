@@ -1,0 +1,528 @@
+/* Brisk – styles that theme.json cannot express. */
+
+html {
+	scroll-behavior: smooth;
+}
+
+body {
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+	font-optical-sizing: auto;
+}
+
+::selection {
+	background: var(--wp--preset--color--contrast);
+	color: var(--wp--preset--color--base-2);
+}
+
+:where(a, button, summary, input, textarea):focus-visible {
+	outline: 2px solid currentColor;
+	outline-offset: 3px;
+}
+
+/* Giant site title: fill the width without overflowing. */
+.wp-block-site-title.has-huge-font-size {
+	font-size: clamp(3.5rem, 15.5vw, 12.25rem) !important;
+	line-height: 0.9;
+	overflow-wrap: anywhere;
+}
+
+/* Section label: "(01) About". */
+.is-style-brisk-label {
+	font-size: var(--wp--preset--font-size--small);
+	font-weight: 400;
+	letter-spacing: 0.01em;
+}
+
+/* Ticker band. Put two identical rows inside; they slide forever. */
+.wp-block-group.is-style-brisk-marquee {
+	display: flex;
+	flex-wrap: nowrap !important;
+	gap: 0 !important;
+	overflow: hidden;
+	white-space: nowrap;
+}
+
+.wp-block-group.is-style-brisk-marquee > * {
+	flex: 0 0 auto;
+	margin: 0 !important;
+	padding-right: var(--wp--preset--spacing--50);
+	animation: brisk-marquee var(--wp--custom--marquee--duration, 38s) linear infinite;
+}
+
+.wp-block-group.is-style-brisk-marquee:hover > * {
+	animation-play-state: paused;
+}
+
+@keyframes brisk-marquee {
+	from { transform: translateX(0); }
+	to { transform: translateX(-100%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.wp-block-group.is-style-brisk-marquee > * {
+		animation: none;
+	}
+}
+
+/* Outlined card. */
+.wp-block-group.is-style-brisk-card {
+	border: 1px solid var(--wp--preset--color--contrast-2);
+	padding: var(--wp--preset--spacing--50);
+	height: 100%;
+}
+
+/* Ruled list: rows separated by hairlines. */
+ul.is-style-brisk-ruled,
+ol.is-style-brisk-ruled {
+	list-style: none;
+	padding-left: 0 !important;
+	border-top: 1px solid var(--wp--preset--color--contrast-2);
+}
+
+.is-style-brisk-ruled > li {
+	padding: 0.85em 0;
+	margin: 0 !important;
+	border-bottom: 1px solid var(--wp--preset--color--contrast-2);
+}
+
+/* Disc markers in brand colour. */
+.wp-block-list li::marker {
+	color: currentColor;
+}
+
+/* Details as an accordion with a plus sign. */
+.wp-block-details {
+	border-top: 1px solid var(--wp--preset--color--contrast-2);
+}
+
+.wp-block-details + .wp-block-details {
+	border-top: 0;
+	margin-top: 0 !important;
+}
+
+.wp-block-details summary {
+	display: flex;
+	justify-content: space-between;
+	align-items: baseline;
+	gap: 1rem;
+	list-style: none;
+	cursor: pointer;
+	font-weight: 400;
+}
+
+.wp-block-details summary::-webkit-details-marker {
+	display: none;
+}
+
+.wp-block-details summary::after {
+	content: "+";
+	font-weight: 300;
+	font-size: 1.1em;
+	line-height: 1;
+	transition: transform 0.2s ease;
+}
+
+.wp-block-details[open] summary::after {
+	transform: rotate(45deg);
+}
+
+.wp-block-details > :not(summary) {
+	font-size: var(--wp--preset--font-size--medium);
+	font-weight: 300;
+	max-width: 46rem;
+}
+
+/* Outline buttons keep the hairline look. */
+.wp-block-button.is-style-outline > .wp-block-button__link {
+	border-width: 1px;
+	background: transparent;
+}
+
+.wp-block-button.is-style-outline > .wp-block-button__link:hover {
+	background: var(--wp--preset--color--contrast);
+	color: var(--wp--preset--color--base-2);
+	border-color: var(--wp--preset--color--contrast);
+}
+
+/* Navigation: spread items across the width in the header. */
+.brisk-header-nav .wp-block-navigation__container {
+	width: 100%;
+	justify-content: space-between;
+}
+
+/* Images fill their frame. */
+.brisk-fill img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+/* Posts list rows. */
+.brisk-post-row {
+	border-bottom: 1px solid var(--wp--preset--color--contrast-2);
+}
+
+/* Keep long words from breaking layouts. */
+h1, h2, h3, .wp-block-post-title {
+	overflow-wrap: break-word;
+	hyphens: manual;
+}
+
+.brisk-tagline {
+	max-width: 40rem;
+}
+
+.brisk-lead {
+	font-weight: 500;
+	line-height: 1.1;
+	letter-spacing: -0.02em;
+}
+
+.brisk-narrow {
+	max-width: 30rem;
+}
+
+.brisk-step-number {
+	min-width: 1.2ch;
+	font-weight: 300;
+}
+
+.is-style-brisk-marquee p {
+	line-height: 1.15;
+	margin: 0;
+}
+
+/* Template parts sit flush against each other. */
+.wp-site-blocks > * + * {
+	margin-block-start: 0;
+}
+
+/* Figures never inherit the browser's side margins. */
+figure.wp-block-image {
+	margin-left: 0;
+	margin-right: 0;
+}
+
+/* Cropped images always fill their column. */
+.wp-block-image img[style*="aspect-ratio"] {
+	width: 100%;
+	height: auto;
+}
+
+.brisk-price {
+	font-size: clamp(2.5rem, 4.6vw, 4.5rem) !important;
+	white-space: nowrap;
+}
+
+/* Full-bleed split: no inset on the image side. */
+.brisk-split > .wp-block-columns {
+	margin: 0;
+}
+
+.brisk-split .wp-block-image {
+	margin: 0;
+	height: 100%;
+}
+
+/* ------------------------------------------------------------------
+ * Posts: pills, numbers, meta, hover, colour cards
+ * ------------------------------------------------------------------ */
+
+/* Thick rule under section heads. */
+.wp-block-separator.is-style-brisk-thick {
+	border-top-width: 4px !important;
+	border-color: currentColor !important;
+	color: inherit;
+	opacity: 1;
+}
+
+/* Category pills. */
+.brisk-pills,
+.brisk-pill-list {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.4rem;
+	font-family: var(--wp--preset--font-family--mono);
+	font-size: 0.75rem;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+}
+
+.brisk-pill-list {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+.brisk-pills .wp-block-post-terms__separator {
+	display: none;
+}
+
+.brisk-pills a,
+.brisk-pill-list a {
+	display: inline-block;
+	padding: 0.35em 0.85em 0.3em;
+	border-radius: 999px;
+	background: var(--wp--preset--color--accent);
+	color: var(--wp--custom--accent-text, var(--wp--preset--color--contrast));
+	text-decoration: none;
+	line-height: 1.3;
+	transition: background 0.2s ease, color 0.2s ease;
+}
+
+.brisk-pills a:hover,
+.brisk-pill-list a:hover {
+	background: var(--wp--preset--color--contrast);
+	color: var(--wp--preset--color--base);
+}
+
+.brisk-pills-outline a {
+	background: transparent;
+	color: currentColor;
+	box-shadow: inset 0 0 0 1px currentColor;
+}
+
+/* Numbered cards: 01, 02, 03 … */
+.brisk-numbered .wp-block-post-template {
+	counter-reset: brisk-post;
+}
+
+.brisk-numbered .wp-block-post-template > li {
+	counter-increment: brisk-post;
+}
+
+.brisk-num {
+	margin: 0;
+	font-family: var(--wp--preset--font-family--mono);
+	font-size: 0.8125rem;
+	letter-spacing: 0.02em;
+}
+
+.brisk-num::before {
+	content: "(" counter(brisk-post, decimal-leading-zero) ")";
+}
+
+/* Meta line: DATE ——— AUTHOR */
+.brisk-meta .wp-block-separator.brisk-meta-line {
+	flex: 0 0 3.5rem;
+	width: 3.5rem;
+	margin: 0 !important;
+	border-color: currentColor;
+	opacity: 0.6;
+}
+
+/* Hover: images zoom gently, titles underline. */
+.brisk-hover .wp-block-post-featured-image,
+.brisk-featured .wp-block-post-featured-image {
+	overflow: hidden;
+}
+
+.brisk-hover .wp-block-post-featured-image img,
+.brisk-featured .wp-block-post-featured-image img {
+	transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.brisk-hover li:hover .wp-block-post-featured-image img,
+.brisk-featured li:hover .wp-block-post-featured-image img {
+	transform: scale(1.045);
+}
+
+.brisk-hover li:hover .wp-block-post-title a,
+.brisk-color-cards li:hover .wp-block-post-title a {
+	text-decoration: underline;
+	text-decoration-thickness: 1px;
+	text-underline-offset: 0.12em;
+}
+
+/* Featured split: image fills its half. */
+.brisk-featured .wp-block-post-template,
+.brisk-featured .wp-block-post-template > li {
+	margin: 0;
+}
+
+.brisk-featured .wp-block-columns {
+	margin: 0;
+	align-items: stretch !important;
+}
+
+.brisk-featured .wp-block-column:last-child .wp-block-post-featured-image {
+	height: 100%;
+	margin: 0;
+}
+
+.brisk-featured .wp-block-column:last-child .wp-block-post-featured-image img {
+	height: 100% !important;
+	min-height: 420px;
+}
+
+.brisk-featured .wp-block-post-title {
+	line-height: 1;
+}
+
+/* Lead story over its image. */
+.brisk-lead-story .wp-block-cover {
+	height: 100%;
+}
+
+.brisk-lead-story .wp-block-post-title a {
+	text-decoration: none;
+}
+
+.brisk-lead-story li:hover .wp-block-post-title a {
+	text-decoration: underline;
+	text-decoration-thickness: 2px;
+}
+
+/* Colour-block cards: alternate contrast / accent / base-2. */
+.brisk-color-cards .wp-block-post-template > li {
+	display: flex;
+}
+
+.brisk-color-cards .brisk-color-card {
+	width: 100%;
+	min-height: 22rem;
+	transition: transform 0.25s ease;
+}
+
+.brisk-color-cards li:hover .brisk-color-card {
+	transform: translateY(-4px);
+}
+
+.brisk-color-cards li:nth-child(3n+2) .brisk-color-card {
+	background-color: var(--wp--preset--color--accent) !important;
+	color: var(--wp--custom--accent-text, var(--wp--preset--color--contrast)) !important;
+}
+
+.brisk-color-cards li:nth-child(3n+3) .brisk-color-card {
+	background-color: var(--wp--preset--color--base-2) !important;
+	color: var(--wp--preset--color--contrast) !important;
+}
+
+.brisk-color-cards .brisk-num {
+	font-family: var(--wp--preset--font-family--display);
+	font-size: clamp(3rem, 6vw, 5.5rem);
+	line-height: 0.9;
+	letter-spacing: 0;
+}
+
+.brisk-color-cards .brisk-num::before {
+	content: counter(brisk-post, decimal-leading-zero);
+}
+
+.brisk-color-cards .wp-block-post-title {
+	line-height: 1.05;
+}
+
+.brisk-color-cards .wp-block-post-excerpt__more-link {
+	display: inline-block;
+	margin-top: 0.75em;
+	font-weight: 500;
+}
+
+/* Headline ticker built from two identical query loops. */
+.brisk-title-ticker .wp-block-query {
+	margin: 0;
+}
+
+.brisk-title-ticker .wp-block-post-template {
+	display: flex;
+	flex-wrap: nowrap;
+	gap: 0;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.brisk-title-ticker .wp-block-post-template > li {
+	display: flex;
+	align-items: center;
+	margin: 0;
+	white-space: nowrap;
+}
+
+.brisk-title-ticker .wp-block-post-template > li::after {
+	content: "✱";
+	margin: 0 1.25em;
+	font-size: 0.9em;
+}
+
+.brisk-title-ticker .wp-block-post-title {
+	margin: 0;
+}
+
+.brisk-title-ticker .wp-block-post-title a {
+	text-decoration: none;
+}
+
+/* Single post hero. */
+.brisk-post-title {
+	font-family: var(--wp--preset--font-family--serif);
+	font-size: clamp(2.75rem, 7.5vw, 7.5rem) !important;
+	line-height: 0.98;
+	letter-spacing: -0.03em;
+}
+
+.brisk-post-hero + .brisk-pull-up {
+	margin-top: calc(var(--wp--preset--spacing--60) * -1) !important;
+	position: relative;
+}
+
+/* Link-in-bio avatar. */
+.brisk-avatar {
+	width: 140px;
+	margin-inline: auto !important;
+}
+
+.brisk-avatar img {
+	border-radius: 50%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.brisk-hover .wp-block-post-featured-image img,
+	.brisk-featured .wp-block-post-featured-image img,
+	.brisk-color-cards .brisk-color-card {
+		transition: none;
+	}
+}
+
+/* Featured split: text panel fills its half and centres its content. */
+.brisk-featured-panel {
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+}
+
+/* Posts without a featured image get a tinted placeholder, so grids stay even. */
+.brisk-numbered:not(.brisk-color-cards) .wp-block-post-template > li:not(:has(.wp-block-post-featured-image))::before,
+.brisk-hover .wp-block-post-template > li:not(:has(.wp-block-post-featured-image))::before {
+	content: "";
+	display: block;
+	aspect-ratio: 4 / 5;
+	background:
+		radial-gradient(circle at 30% 30%, color-mix(in srgb, var(--wp--preset--color--contrast) 18%, transparent) 0 18%, transparent 19%),
+		radial-gradient(circle at 70% 65%, color-mix(in srgb, var(--wp--preset--color--contrast) 12%, transparent) 0 26%, transparent 27%),
+		var(--wp--preset--color--base-2);
+}
+
+.brisk-lead-story .wp-block-post-template > li::before,
+.brisk-hover .wp-block-post-template[class*="columns-2"] > li:not(:has(.wp-block-post-featured-image))::before {
+	aspect-ratio: 1;
+}
+
+.brisk-lead-story .wp-block-post-template > li::before {
+	display: none;
+}
+
+.brisk-featured .wp-block-column:last-child:not(:has(.wp-block-post-featured-image)) {
+	min-height: 420px;
+	background: var(--wp--preset--color--contrast);
+}
+
+/* Lead story matches the height of the stories beside it. */
+.wp-block-column > .brisk-lead-story,
+.brisk-lead-story .wp-block-post-template,
+.brisk-lead-story .wp-block-post-template > li {
+	height: 100%;
+	margin: 0;
+}

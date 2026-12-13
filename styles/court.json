@@ -1,0 +1,54 @@
+{
+	"$schema": "https://schemas.wp.org/wp/6.6/theme.json",
+	"version": 3,
+	"title": "Court",
+	"settings": {
+		"color": {
+			"palette": [
+				{
+					"slug": "base",
+					"name": "Base",
+					"color": "#F6F5EE"
+				},
+				{
+					"slug": "base-2",
+					"name": "Base / Two",
+					"color": "#D6E6D8"
+				},
+				{
+					"slug": "contrast",
+					"name": "Contrast",
+					"color": "#0D4A2B"
+				},
+				{
+					"slug": "contrast-2",
+					"name": "Contrast / Two",
+					"color": "#8FB39A"
+				},
+				{
+					"slug": "accent",
+					"name": "Accent",
+					"color": "#C9F03A"
+				}
+			],
+			"duotone": [
+				{
+					"slug": "brand",
+					"name": "Contrast and base two",
+					"colors": [
+						"#0D4A2B",
+						"#D6E6D8"
+					]
+				},
+				{
+					"slug": "brand-deep",
+					"name": "Deep contrast and base",
+					"colors": [
+						"#06301B",
+						"#8FB39A"
+					]
+				}
+			]
+		}
+	}
+}

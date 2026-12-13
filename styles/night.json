@@ -1,0 +1,66 @@
+{
+	"$schema": "https://schemas.wp.org/wp/6.6/theme.json",
+	"version": 3,
+	"title": "Night",
+	"settings": {
+		"color": {
+			"palette": [
+				{
+					"slug": "base",
+					"name": "Base",
+					"color": "#071B3A"
+				},
+				{
+					"slug": "base-2",
+					"name": "Base / Two",
+					"color": "#0C2550"
+				},
+				{
+					"slug": "contrast",
+					"name": "Contrast",
+					"color": "#E6EEF3"
+				},
+				{
+					"slug": "contrast-2",
+					"name": "Contrast / Two",
+					"color": "#3E5F96"
+				},
+				{
+					"slug": "accent",
+					"name": "Accent",
+					"color": "#FFD84D"
+				}
+			],
+			"duotone": [
+				{
+					"slug": "brand",
+					"name": "Contrast and base two",
+					"colors": [
+						"#0C2550",
+						"#E6EEF3"
+					]
+				},
+				{
+					"slug": "brand-deep",
+					"name": "Deep contrast and base",
+					"colors": [
+						"#071B3A",
+						"#3E5F96"
+					]
+				}
+			]
+		},
+		"custom": {
+			"accentText": "var(--wp--preset--color--base)"
+		}
+	},
+	"styles": {
+		"elements": {
+			"button": {
+				"color": {
+					"text": "var:preset|color|base"
+				}
+			}
+		}
+	}
+}

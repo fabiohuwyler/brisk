@@ -1,0 +1,54 @@
+{
+	"$schema": "https://schemas.wp.org/wp/6.6/theme.json",
+	"version": 3,
+	"title": "Blush",
+	"settings": {
+		"color": {
+			"palette": [
+				{
+					"slug": "base",
+					"name": "Base",
+					"color": "#FFFFFF"
+				},
+				{
+					"slug": "base-2",
+					"name": "Base / Two",
+					"color": "#F9D7FF"
+				},
+				{
+					"slug": "contrast",
+					"name": "Contrast",
+					"color": "#111111"
+				},
+				{
+					"slug": "contrast-2",
+					"name": "Contrast / Two",
+					"color": "#A7A3A8"
+				},
+				{
+					"slug": "accent",
+					"name": "Accent",
+					"color": "#FF7AD9"
+				}
+			],
+			"duotone": [
+				{
+					"slug": "brand",
+					"name": "Contrast and base two",
+					"colors": [
+						"#111111",
+						"#F9D7FF"
+					]
+				},
+				{
+					"slug": "brand-deep",
+					"name": "Deep contrast and base",
+					"colors": [
+						"#000000",
+						"#A7A3A8"
+					]
+				}
+			]
+		}
+	}
+}

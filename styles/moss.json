@@ -1,0 +1,54 @@
+{
+	"$schema": "https://schemas.wp.org/wp/6.6/theme.json",
+	"version": 3,
+	"title": "Moss",
+	"settings": {
+		"color": {
+			"palette": [
+				{
+					"slug": "base",
+					"name": "Base",
+					"color": "#FFFFFF"
+				},
+				{
+					"slug": "base-2",
+					"name": "Base / Two",
+					"color": "#ECEEE3"
+				},
+				{
+					"slug": "contrast",
+					"name": "Contrast",
+					"color": "#2E4A2B"
+				},
+				{
+					"slug": "contrast-2",
+					"name": "Contrast / Two",
+					"color": "#A9B79B"
+				},
+				{
+					"slug": "accent",
+					"name": "Accent",
+					"color": "#E9C46A"
+				}
+			],
+			"duotone": [
+				{
+					"slug": "brand",
+					"name": "Contrast and base two",
+					"colors": [
+						"#2E4A2B",
+						"#ECEEE3"
+					]
+				},
+				{
+					"slug": "brand-deep",
+					"name": "Deep contrast and base",
+					"colors": [
+						"#1B2E19",
+						"#A9B79B"
+					]
+				}
+			]
+		}
+	}
+}

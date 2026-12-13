@@ -1,0 +1,54 @@
+{
+	"$schema": "https://schemas.wp.org/wp/6.6/theme.json",
+	"version": 3,
+	"title": "Signal",
+	"settings": {
+		"color": {
+			"palette": [
+				{
+					"slug": "base",
+					"name": "Base",
+					"color": "#FFFFFF"
+				},
+				{
+					"slug": "base-2",
+					"name": "Base / Two",
+					"color": "#FF2A1A"
+				},
+				{
+					"slug": "contrast",
+					"name": "Contrast",
+					"color": "#0A0A0A"
+				},
+				{
+					"slug": "contrast-2",
+					"name": "Contrast / Two",
+					"color": "#8C8C8C"
+				},
+				{
+					"slug": "accent",
+					"name": "Accent",
+					"color": "#FFE14A"
+				}
+			],
+			"duotone": [
+				{
+					"slug": "brand",
+					"name": "Contrast and base two",
+					"colors": [
+						"#0A0A0A",
+						"#FFFFFF"
+					]
+				},
+				{
+					"slug": "brand-deep",
+					"name": "Deep contrast and base",
+					"colors": [
+						"#000000",
+						"#8C8C8C"
+					]
+				}
+			]
+		}
+	}
+}
